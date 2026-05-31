@@ -1,8 +1,8 @@
 const validate = (schema) => (req, res, next) => {
-    try{
+    try {
         const result = schema.safeParse(req.body)
 
-        if(!result || !result.success){
+        if (!result || !result.success) {
             return res.status(429).json({
                 errors: result.error.flatten().fieldError
             })
@@ -11,9 +11,9 @@ const validate = (schema) => (req, res, next) => {
         req.body = result.data
         next()
     }
-    catch(err){
-        res.status(500).json({message: err.message})
+    catch (err) {
+        res.status(500).json({ message: err.message })
     }
 }
 
-module.exports = validate
+module.exports = validate;
